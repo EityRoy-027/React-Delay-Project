@@ -31,7 +31,7 @@ function App() {
     function deleteBtn(){
       setTime('');
       setText('');
-      setClick(true);
+      setClick(false);
     }
 
   return (
@@ -54,14 +54,14 @@ function App() {
     <button onClick={sendBtn} className="w-full h-[50px]  bg-blue-600 rounded-md pl-2 text-white text-red-800 font-bold" >Send</button>
    </div>
 
-   <div className={`w-full hidden $ {click? 'block' : 'hidden}`}>
+   <div className={`w-full ${click ? 'block' : 'hidden'}`}> 
 
     <button className="w-full h-[50px]  bg-gray-400 rounded-md pl-2 text-orange-400 text-red-800 font-bold"> {time<1  ? '' : `Send in... ${time}`+'s'} </button>
    </div>
 
    <div className="w-full">
 
-    <button onClick={deleteBtn} className="w-full h-[50px]  bg-blue-600 rounded-md pl-2 text-white text-red-800 font-bold" >Undo <span className="text-2xl text-red-600 font-bold">X</span></button>
+    <button onClick={deleteBtn} className={`w-full h-[50px]  bg-blue-600 rounded-md pl-2 text-white text-red-800 font-bold ${click ? 'block' : 'hidden'}`}>Undo <span className="text-2xl text-red-600 font-bold">X</span></button>
    </div>
 
    <div className="text-red-400 text-2xl">{time<=0? text : ''}</div>
